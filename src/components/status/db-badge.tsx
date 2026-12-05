@@ -13,18 +13,19 @@ export const STATE_UI: Record<DbState, { label: string; dot: string; text: strin
 export function useDbHealth() {
   const [state, setState] = useState<DbState>('checking');
   const [ms, setMs] = useState<number | null>(null);
+  const [schema, setSchema] = useState<string | null>(null);
   const [at, setAt] = useState<Date | null>(null);
   const check = async () => {
     setState('checking');
     try {
       const r = await fetch('/api/health', { cache: 'no-store' });
       const j = await r.json();
-      setState(j.database === 'connected' ? 'connected' : 'disconnected'); setMs(j.responseTimeMs ?? null);
+      setState(j.database === 'connected' ? 'connected' : 'disconnected'); setMs(j.responseTimeMs ?? null); setSchema(j.schema ?? null);
     } catch { setState('disconnected'); setMs(null); }
     setAt(new Date());
   };
   useEffect(() => { void check(); }, []);
-  return { state, ms, at, check };
+  return { state, ms, at, check, schema };
 }
 
 export function DbBadge({ state, className }: { state: DbState; className?: string }) {

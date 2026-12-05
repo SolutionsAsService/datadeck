@@ -4,7 +4,7 @@
 `DATABASE_URL` (and `DATABASE_SSL`) are read from `process.env` on the server. `.env`, `.env.*` and `.env.local` are git-ignored; only `.env.example` with empty placeholders is committed. Nothing in `src/components` imports the database module, so the connection string cannot reach the browser bundle.
 
 ## Public repository
-No credentials, tokens or connection strings are in the repository or its history. Set them in the host's environment settings. If a connection string was ever committed, rotate the database password.
+No real credentials, tokens or connection strings are in the repository (tests use an obviously fake URL to check that failures leak nothing). Set them in the host's environment settings. If a connection string was ever committed, rotate the database password.
 
 ## Database credential handling
 Use a role with only the rights the app needs (connect, and select/insert/update/delete on `records`). Use a separate role for migrations if your host allows it.
@@ -16,7 +16,7 @@ Zod validates every body and query on the server (unknown fields are rejected). 
 Responses contain a short code and a fixed message. Connection strings, driver errors and stack traces are logged only as an error code and are never returned. A test checks that a failed connection leaks no host or password.
 
 ## Rate limiting
-Writes are limited to 20 per minute per client address, in memory. On serverless hosts every instance counts separately, so this only slows a casual flood. For a busy public deployment add an edge limiter. The table is also capped at 500 records.
+Writes are limited to 20 per minute per client address, in memory. The address comes from `x-forwarded-for` / `x-real-ip`, which a client can spoof unless your host overwrites them (Vercel does); without them all callers share one bucket. On serverless hosts every instance counts separately, so this only slows a casual flood. For a busy public deployment add an edge limiter. The table is also capped at 500 records.
 
 ## Public demo data policy
 The database is shared. Do not enter passwords, personal information or confidential data. Anyone can read, edit or delete any record. There is no authentication by design.

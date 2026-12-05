@@ -63,9 +63,14 @@ export async function overview() {
   return { total, today, recent };
 }
 
-/** A real round trip: runs `select 1` and reads the server's clock. Throws if the database cannot be reached. */
+/** A real round trip: reads the server clock and version, then touches the `records` table so an unmigrated database is not reported as healthy.
+ *  Throws if the database cannot be reached. `schema` is "ready" when `records` can be queried, "missing" when it does not exist. */
 export async function pingDatabase() {
   const t0 = performance.now();
   const res = await getPool().query<{ now: Date; v: string }>('select now() as now, current_setting($1) as v', ['server_version']);
-  return { ms: Math.round(performance.now() - t0), serverTime: res.rows[0].now.toISOString(), version: res.rows[0].v };
+  const ms = Math.round(performance.now() - t0);
+  let schema: 'ready' | 'missing' = 'ready';
+  try { await getPool().query('select 1 from records limit 1'); }
+  catch (e) { if ((e as { code?: string }).code === '42P01') schema = 'missing'; else throw e; }
+  return { ms, serverTime: res.rows[0].now.toISOString(), version: res.rows[0].v, schema };
 }

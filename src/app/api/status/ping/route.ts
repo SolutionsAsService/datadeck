@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 export async function POST() {
   try {
     const p = await pingDatabase();
-    return json({ database: 'connected', responseTimeMs: p.ms, version: p.version, serverTime: p.serverTime });
+    return json({ database: 'connected', schema: p.schema, responseTimeMs: p.ms, version: p.version, serverTime: p.serverTime }, p.schema === 'ready' ? 200 : 503);
   } catch {
     return json({ database: 'disconnected' }, 503);
   }

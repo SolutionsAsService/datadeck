@@ -1,6 +1,6 @@
 // Integration tests: they call the real route handlers against a real PostgreSQL named by DATABASE_URL.
 // Run `npm run db:migrate` first. Test rows carry a unique prefix and are removed afterwards.
-import { afterAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getPool } from '@/db';
 import { pingDatabase } from '@/db/queries';
 import { GET as health } from '@/app/api/health/route';
@@ -120,13 +120,57 @@ describe('invalid input', () => {
     const r = await create(req('/api/records', body({ name: evil, category: 'Testing' })));
     expect(r.status).toBe(201);
     expect((await r.json()).name).toBe(evil);
-    expect((await getPool().query('select count(*)::int as n from records')).rows[0].n).toBeGreaterThan(0);
+    const back = await (await list(req(`/api/records?q=${encodeURIComponent('drop table')}`))).json();
+    expect(back.rows.some((x: { name: string }) => x.name === evil)).toBe(true);
+    expect((await getPool().query("select to_regclass('public.records') as t")).rows[0].t).toBe('records');
   });
   it('rate-limits writes after 20 in a minute, and does not limit reads', async () => {
     let last = 0;
     for (let i = 0; i < 22; i++) last = (await patch(req('/x', { method: 'PATCH', body: '{}' }), ctx('00000000-0000-4000-8000-000000000000'))).status;
     expect(last).toBe(429);
     expect((await list(req('/api/records?pageSize=1'))).status).toBe(200);
+  });
+});
+
+describe('rate limit and cap on every write route', () => {
+  it('limits POST and DELETE too', async () => {
+    let post = 0; for (let i = 0; i < 22; i++) post = (await create(req('/api/records', body({ name: '', category: 'Testing' })))).status;
+    expect(post).toBe(429);
+    resetRate(); let d = 0; for (let i = 0; i < 22; i++) d = (await del(req('/x', { method: 'DELETE' }), ctx('00000000-0000-4000-8000-000000000000'))).status;
+    expect(d).toBe(429);
+  });
+  it('separates callers by x-forwarded-for', async () => {
+    for (let i = 0; i < 21; i++) await create(req('/api/records', { ...body({ name: '', category: 'Testing' }), headers: { 'content-type': 'application/json', 'x-forwarded-for': '1.1.1.1' } }));
+    const other = await create(req('/api/records', { ...body({ name: '', category: 'Testing' }), headers: { 'content-type': 'application/json', 'x-forwarded-for': '2.2.2.2' } }));
+    expect(other.status).toBe(400);
+  });
+  it('refuses new records at the 500-record cap with 409', async () => {
+    const { rows } = await getPool().query('select count(*)::int as n from records'); const n = rows[0].n as number;
+    await getPool().query(`insert into records (name, category) select $1 || g, 'Testing' from generate_series(1, $2::int) g`, [`${TAG}fill`, Math.max(0, 500 - n)]);
+    const r = await create(req('/api/records', body({ name: `${TAG} over`, category: 'Testing' })));
+    expect(r.status).toBe(409);
+    expect((await r.json()).error).toBe('demo_full');
+  });
+});
+
+describe('health reflects the schema, and logs leak nothing', () => {
+  it('reports a missing records table as degraded, not ok', async () => {
+    await getPool().query('alter table records rename to records_hold');
+    try {
+      const r = await health(); const j = await r.json();
+      expect(r.status).toBe(503);
+      expect(j).toMatchObject({ status: 'degraded', database: 'connected', schema: 'missing' });
+    } finally { await getPool().query('alter table records_hold rename to records'); }
+    expect((await health()).status).toBe(200);
+  });
+  it('console.error output never contains the connection string', async () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    await dropPool(); const good = process.env.DATABASE_URL; process.env.DATABASE_URL = 'postgres://nobody:secret-pass@127.0.0.1:1/none';
+    try { await list(req('/api/records')); await create(req('/api/records', body({ name: 'x', category: 'Testing' }))); }
+    finally { await dropPool(); process.env.DATABASE_URL = good; }
+    expect(spy).toHaveBeenCalled();
+    expect(JSON.stringify(spy.mock.calls)).not.toMatch(/secret-pass|127\.0\.0\.1|nobody/);
+    spy.mockRestore();
   });
 });
 

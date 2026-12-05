@@ -1,6 +1,6 @@
 # Testing databases on DevHub
 
-DataDeck talks to PostgreSQL through the standard `pg` driver and a plain connection string, so it works against a DevHub managed PostgreSQL without code changes.
+DataDeck talks to PostgreSQL through the standard `pg` driver and a plain connection string, so it should work against a DevHub managed PostgreSQL without code changes. That is untested.
 
 1. Create a managed PostgreSQL database on DevHub and copy its connection string. Databases there are reached through their own hostname, so use that hostname in the string.
 2. Check it before anything else:

@@ -29,7 +29,7 @@ export default function Page() {
 npm install
 npm run db:migrate           # explicit migration step
 npm run dev`}</pre>
-        <p className="text-muted">Works with Neon, a DevHub managed PostgreSQL, or any PostgreSQL 14 or newer. See DEPLOYMENT.md, DEVHUB.md, DATABASE.md and SECURITY.md in the repository.</p></section>
+        <p className="text-muted">Built for any PostgreSQL 14 or newer (tested on 16); it should work with Neon or a DevHub managed PostgreSQL, but it has not been run on either. See DEPLOYMENT.md, DEVHUB.md, DATABASE.md and SECURITY.md in the repository.</p></section>
       <p><Link href="/status" className="btn btn-primary">Test the database connection</Link></p>
     </div>
   );

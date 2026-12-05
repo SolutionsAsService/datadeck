@@ -15,7 +15,7 @@ When the database is unreachable: [overview](docs/screenshots/db-down-overview.p
 
 ## Stack
 Next.js 16 (App Router, Route Handlers) · React 19 · TypeScript · Tailwind CSS 4 · Lucide icons · Zod · PostgreSQL via `pg` · Drizzle ORM and Drizzle Kit · Vitest.
-It runs on any PostgreSQL 14+: Neon, a DevHub managed PostgreSQL, or a local server. See [DEPLOYMENT.md](DEPLOYMENT.md) and [DEVHUB.md](DEVHUB.md).
+Tested on a local PostgreSQL 16. It uses a plain connection string, so Neon or a DevHub managed PostgreSQL should work, but neither has been tested yet (see DEVHUB.md). See [DEPLOYMENT.md](DEPLOYMENT.md) and [DEVHUB.md](DEVHUB.md).
 
 ## Features
 - Overview with live metrics and a data-path figure; the connection state comes from a real query.
