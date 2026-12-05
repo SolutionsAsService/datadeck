@@ -98,9 +98,9 @@ export function Explorer() {
                         <td className="px-4 py-3 mono text-muted whitespace-nowrap">{fmtDate(r.createdAt)}</td>
                         <td className="px-4 py-3 mono text-muted whitespace-nowrap">{fmtDate(r.updatedAt)}</td>
                         <td className="px-4 py-2"><div className="flex gap-1">
-                          <Link className="btn !min-h-11 !px-3" href={`/records/${r.id}`} aria-label={`View ${r.name}`}><Eye size={16} aria-hidden /></Link>
-                          <Link className="btn !min-h-11 !px-3" href={`/records/${r.id}/edit`} aria-label={`Edit ${r.name}`}><Pencil size={16} aria-hidden /></Link>
-                          <button className="btn btn-danger !min-h-11 !px-3" onClick={() => setDel(r)} aria-label={`Delete ${r.name}`}><Trash2 size={16} aria-hidden /></button>
+                          <Link className="btn !min-h-11 !px-3" href={`/records/${r.id}`} title="View" aria-label={`View ${r.name}`}><Eye size={16} aria-hidden /><span className="sr-only">View</span></Link>
+                          <Link className="btn !min-h-11 !px-3" href={`/records/${r.id}/edit`} title="Edit" aria-label={`Edit ${r.name}`}><Pencil size={16} aria-hidden /></Link>
+                          <button className="btn btn-danger !min-h-11 !px-3" onClick={() => setDel(r)} title="Delete" aria-label={`Delete ${r.name}`}><Trash2 size={16} aria-hidden /></button>
                         </div></td>
                       </tr>))}
                   </tbody>

@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { CATEGORIES, LIMITS } from '@/lib/constants';
@@ -12,6 +12,7 @@ export function RecordForm({ initial }: { initial?: Initial }) {
   const editing = !!initial?.id;
   const [name, setName] = useState(initial?.name ?? ''); const [category, setCategory] = useState(initial?.category ?? '');
   const [description, setDescription] = useState(initial?.description ?? ''); const [meta, setMeta] = useState(initial?.metadata ? JSON.stringify(initial.metadata, null, 2) : '');
+  const [ready, setReady] = useState(false); useEffect(() => setReady(true), []);
   const [errors, setErrors] = useState<Record<string, string>>({}); const [busy, setBusy] = useState(false);
 
   async function submit(e: React.FormEvent) {
@@ -51,8 +52,9 @@ export function RecordForm({ initial }: { initial?: Initial }) {
       <div><label className="label" htmlFor="metadata">Metadata <span className="font-normal">(optional JSON object)</span></label>
         <textarea id="metadata" className="field min-h-28 mono !text-[16px]" spellCheck={false} placeholder='{"owner": "me", "tags": ["a", "b"]}' value={meta} onChange={(e) => setMeta(e.target.value)} {...aria('metadata')} />{err('metadata')}</div>
       <p className="text-muted text-[14px]">This is a shared public demo. Do not enter passwords, personal information or anything confidential.</p>
+      <noscript><p className="text-warn">This form needs JavaScript to save records.</p></noscript>
       <div className="flex gap-3 flex-wrap">
-        <button className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : editing ? 'Save changes' : 'Create record'}</button>
+        <button className="btn btn-primary" disabled={busy || !ready}>{busy ? 'Saving…' : editing ? 'Save changes' : 'Create record'}</button>
         <button type="button" className="btn" onClick={() => router.back()}>Cancel</button>
       </div>
     </form>

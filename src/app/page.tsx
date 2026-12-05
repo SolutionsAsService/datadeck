@@ -20,15 +20,17 @@ export default async function Overview() {
         <p className="kicker">Full-stack PostgreSQL demonstration</p>
         <h1 className="text-[clamp(32px,6vw,56px)] leading-[1.02] font-extrabold tracking-tight mt-2">DATADECK</h1>
         <p className="text-[clamp(18px,2.4vw,22px)] text-muted mt-2">{APP.tagline}</p>
+        <p className="mt-3 max-w-xl">Save a note, refresh the page, and it is still there: this app stores everything in a real PostgreSQL database.</p>
+        <div className="mt-4 flex gap-3 flex-wrap"><Link href="/records/new" className="btn btn-primary"><PlusCircle size={16} aria-hidden /> Create a record</Link><Link href="/status" className="btn">Test the database</Link></div>
       </header>
 
       <Pipeline state={d.ok ? 'connected' : 'disconnected'} total={d.ok ? d.total : null} today={d.ok ? d.today : null} />
 
       <section aria-label="Metrics" className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <Metric k="Total records" v={d.ok ? String(d.total) : '—'} />
+        <Metric k="Total records" v={d.ok ? String(d.total) : '—'} sub={d.ok && d.total === 0 ? 'Empty: create one above' : undefined} />
         <Metric k="Created today (UTC)" v={d.ok ? String(d.today) : '—'} />
         <Metric k="Last database check" v={d.ok ? 'just now' : 'failed'} sub={d.ok ? 'on this page load' : 'database unreachable'} tone={d.ok ? 'ok' : 'err'} />
-        <Metric k="Application" v="Running" sub="Next.js 16 · App Router" tone="ok" />
+        <Metric k="Application" v="Running" sub="Web app is up" tone="ok" />
       </section>
 
       <section className="card p-5 grid gap-4" aria-label="Database connection">

@@ -7,9 +7,9 @@ export function Pipeline({ state, total, today }: Props) {
   const ok = state === 'connected';
   const dbColor = ok ? '#36D6A0' : '#E46D76';
   const stages = [
-    { x: 16, label: 'BROWSER', sub: 'form · explorer', href: '/records/new', c: '#45A7E8', nm: 'Create Record', path: 'src/components' },
-    { x: 216, label: 'ROUTE HANDLER', sub: 'Zod validates', href: '/docs', c: '#45A7E8', nm: 'Documentation', path: 'src/app/api' },
-    { x: 416, label: 'DRIZZLE ORM', sub: 'parameterised SQL', href: '/docs', c: '#E9B85C', nm: 'Documentation', path: 'src/db' },
+    { x: 16, label: 'BROWSER', sub: 'You type and click', href: '/records/new', c: '#45A7E8', nm: 'Create Record', path: 'forms and tables' },
+    { x: 216, label: 'SERVER API', sub: 'Checks your input', href: '/docs', c: '#45A7E8', nm: 'Documentation', path: 'rate limit, size cap' },
+    { x: 416, label: 'QUERY LAYER', sub: 'Safe SQL queries', href: '/docs', c: '#E9B85C', nm: 'Documentation', path: 'Drizzle ORM' },
     { x: 616, label: 'POSTGRESQL', sub: ok ? `${total ?? 0} records · ${today ?? 0} today` : 'unreachable', href: '/status', c: dbColor, nm: 'System Status', path: '' },
   ];
   return (
@@ -31,7 +31,7 @@ export function Pipeline({ state, total, today }: Props) {
           </a>
         ))}
       </svg>
-      <ol className="sm:hidden grid gap-2">
+      <ol className="sm:hidden grid gap-2" aria-label="Data path stages">
         {stages.map((s, i) => (
           <li key={s.label}><Link href={s.href} className="flex items-center gap-3 min-h-14 px-3 rounded-lg border no-underline bg-elev" style={{ borderColor: s.c }}>
             <span className="mono" style={{ color: s.c }}>{String(i + 1).padStart(2, '0')}</span>
