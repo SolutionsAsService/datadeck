@@ -1,0 +1,758 @@
+# DATADECK
+## Full-Stack PostgreSQL Demonstration Application
+
+**Project Type:** Full-stack web application  
+**Purpose:** Public GitHub repository demonstrating a working deployed application with persistent PostgreSQL storage.  
+**Development Environment:** Claude Code  
+**Deployment Target:** Vercel  
+**Database:** Neon PostgreSQL  
+**License:** MIT (unless otherwise specified)
+
+---
+
+# 1. PROJECT OBJECTIVE
+
+Build a small, polished, production-structured web application that demonstrates a complete connection between a public GitHub repository, a deployed JavaScript application, and a persistent PostgreSQL database.
+
+The application must allow visitors to:
+
+1. Open the deployed website.
+2. Enter new information through a web form.
+3. Submit that information to the backend.
+4. Persist the information in PostgreSQL.
+5. Retrieve and display saved information.
+6. Edit existing records.
+7. Delete records.
+8. Refresh the website and confirm that previously saved information still exists.
+
+This is a real database-backed application, not a mockup.
+
+The primary goal is to prove that the entire deployment and persistence pipeline works.
+
+The public GitHub repository must never contain database passwords, API keys, private credentials, or deployment secrets.
+
+Build a small application with clean architecture, sensible separation of concerns, and enough documentation that another developer can clone and deploy it.
+
+# 2. TECHNOLOGY STACK
+
+Use the following stack:
+
+### Frontend
+- Next.js 16
+- React
+- TypeScript
+- Tailwind CSS 4
+- shadcn/ui
+- Lucide React icons
+
+### Backend
+- Next.js App Router
+- Next.js Route Handlers
+- Server Components where appropriate
+- Server Actions where appropriate
+- Zod validation
+
+### Database
+- PostgreSQL
+- Neon hosted PostgreSQL
+- Drizzle ORM
+- Drizzle Kit for schema migrations
+
+### Infrastructure
+- GitHub public repository
+- Vercel deployment
+- Neon database hosting
+- Environment variables for configuration
+
+Use stable, compatible package versions. Do not introduce unnecessary frameworks or infrastructure.
+
+# 3. APPLICATION BRANDING
+
+Product name: DATADECK
+
+Tagline:
+
+"Your data. Persisted. Accessible. Verified."
+
+Description:
+
+A lightweight full-stack database demonstration platform that shows how a modern web application connects to persistent PostgreSQL storage.
+
+Visual identity:
+
+Create a polished developer-focused interface inspired by modern infrastructure dashboards and developer tools.
+
+### Design system
+
+Background:
+- Main background: #0B0F14
+- Secondary background: #111820
+- Card background: #151E28
+- Elevated background: #1B2632
+
+Borders:
+- Subtle dark blue-gray borders.
+- Thin separators.
+- Minimal shadows.
+
+Accent:
+- Primary: #36D6A0
+- Secondary: #45A7E8
+- Warning: #E9B85C
+- Error: #E46D76
+
+Typography:
+- Inter or Geist Sans.
+- Monospace typography for IDs, timestamps, and technical information.
+
+Design principles:
+- Professional developer dashboard.
+- Compact but readable.
+- Minimal visual clutter.
+- Excellent spacing.
+- Consistent component styling.
+- Responsive layouts.
+- Subtle hover states.
+- Smooth transitions.
+
+Avoid generic template aesthetics.
+
+The finished product should look like a small commercial developer tool.
+
+# 4. APPLICATION STRUCTURE
+
+Create the following primary navigation:
+
+- Overview
+- Data Explorer
+- Create Record
+- System Status
+- Documentation
+
+Include a persistent sidebar on desktop and an appropriate mobile navigation.
+
+## 4.1 Overview Dashboard
+
+The homepage should provide an overview of the application and database.
+
+Display metric cards:
+
+- Total Records
+- Records Created Today
+- Last Database Connection
+- Application Status
+
+Include:
+
+### Database Connection Indicator
+
+Show one of three states:
+
+- Connected
+- Disconnected
+- Checking
+
+The status must reflect an actual backend database connectivity check.
+
+Do not simulate a successful database connection.
+
+### Recent Records
+
+Display the five most recently created database records.
+
+Each item should display:
+- Record name
+- Category
+- Creation date
+- Record ID
+
+### Quick Actions
+
+- Create New Record
+- Browse Records
+- Test Database Connection
+
+## 4.2 Data Explorer
+
+Create a database-backed record browser.
+
+Display a table with:
+
+| Field | Description |
+|---|---|
+| ID | Unique record identifier |
+| Name | Record name |
+| Category | Record category |
+| Description | Short description |
+| Created At | Creation timestamp |
+| Updated At | Last modification |
+| Actions | View, Edit, Delete |
+
+Features:
+
+- Search by record name.
+- Filter by category.
+- Sort by creation date.
+- Sort alphabetically.
+- Pagination.
+- Empty state.
+- Loading state.
+- Error state.
+- Refresh data button.
+
+All records must be retrieved from PostgreSQL.
+
+Do not hardcode demonstration records into the interface.
+
+## 4.3 Create Record
+
+Create a form with these fields:
+
+- Name (required)
+- Category (required)
+- Description (optional)
+- Metadata (optional JSON object)
+
+Suggested categories:
+
+- General
+- Testing
+- Development
+- Infrastructure
+- Research
+- Other
+
+On submission:
+
+1. Validate the submitted data.
+2. Send it to the backend.
+3. Validate it again on the server.
+4. Insert the record into PostgreSQL.
+5. Return the newly created record.
+6. Display a success notification.
+7. Navigate to the record details or data explorer.
+
+The user must receive useful error messages if something goes wrong.
+
+## 4.4 Record Details
+
+Create an individual record page.
+
+Display:
+- Record ID
+- Name
+- Category
+- Description
+- Metadata
+- Created timestamp
+- Updated timestamp
+
+Provide:
+- Edit button
+- Delete button
+- Back to Data Explorer button
+
+Format JSON metadata using a readable syntax-highlighted or formatted JSON viewer.
+
+## 4.5 Edit Records
+
+Allow users to update existing records.
+
+Requirements:
+- Prepopulate the form.
+- Validate updates.
+- Persist changes to PostgreSQL.
+- Update the updated_at timestamp.
+- Show success or failure notifications.
+
+## 4.6 Delete Records
+
+Allow users to delete records.
+
+Requirements:
+- Confirmation dialog.
+- Delete from PostgreSQL.
+- Update the displayed record list.
+- Provide a success notification.
+
+# 5. POSTGRESQL DATABASE DESIGN
+
+Create a PostgreSQL database using Drizzle ORM.
+
+Primary table:
+
+### records
+
+| Column | Type | Constraints |
+|---|---|---|
+| id | UUID | Primary key |
+| name | VARCHAR(150) | Not null |
+| category | VARCHAR(80) | Not null |
+| description | TEXT | Nullable |
+| metadata | JSONB | Nullable |
+| created_at | TIMESTAMPTZ | Default now |
+| updated_at | TIMESTAMPTZ | Default now |
+
+Additional considerations:
+
+- Generate UUIDs server-side.
+- Add indexes where useful.
+- Use parameterized queries through Drizzle.
+- Handle database errors gracefully.
+- Use database migrations.
+- Store timestamps in UTC.
+- Never expose database connection strings to the browser.
+
+Create the schema in a dedicated database directory.
+
+Use Drizzle migrations to initialize the database.
+
+Do not rely on manually creating database tables through the Neon dashboard.
+
+# 6. API DESIGN
+
+Implement the following API routes.
+
+### GET /api/records
+
+Retrieve records.
+
+Support:
+- Pagination
+- Search
+- Category filtering
+- Sorting
+
+### POST /api/records
+
+Create a new record.
+
+### GET /api/records/[id]
+
+Retrieve an individual record.
+
+### PATCH /api/records/[id]
+
+Update an existing record.
+
+### DELETE /api/records/[id]
+
+Delete an existing record.
+
+### GET /api/health
+
+Return application health information.
+
+Example response:
+
+{
+  "status": "ok",
+  "application": "DataDeck",
+  "database": "connected",
+  "timestamp": "2026-12-05T00:00:00.000Z"
+}
+
+The database field must be determined through a real database query.
+
+Do not return a successful status if PostgreSQL is unavailable.
+
+Avoid exposing database credentials, internal connection details, stack traces, or sensitive infrastructure information.
+
+# 7. DATABASE CONNECTION TESTING
+
+Create a dedicated System Status page.
+
+This page should allow visitors to test the database connection manually.
+
+Include:
+
+### Test Connection Button
+
+When clicked:
+
+1. Send a request to the backend.
+2. Execute a lightweight PostgreSQL query.
+3. Measure response time.
+4. Return connection status.
+5. Display the result.
+
+Example visual:
+
+DATABASE STATUS
+
+● CONNECTED
+
+Response Time: 42ms
+
+Last Checked: 12:45:31 PM
+
+Connection: PostgreSQL
+
+### Important
+
+The application must perform a real query against PostgreSQL.
+
+A hardcoded connection status is not acceptable.
+
+The database connection must be tested server-side.
+
+# 8. SECURITY AND PUBLIC REPOSITORY REQUIREMENTS
+
+The GitHub repository will be public.
+
+Security is therefore important.
+
+Never commit:
+- Database credentials.
+- .env files containing secrets.
+- API keys.
+- Private tokens.
+- Production connection strings.
+
+Create:
+
+.env.example
+
+Include placeholders:
+
+DATABASE_URL=
+NODE_ENV=development
+
+Use process environment variables.
+
+Ensure .env.local is included in .gitignore.
+
+Additional security requirements:
+
+- Server-side database access only.
+- Input validation using Zod.
+- Parameterized database queries.
+- Safe JSON parsing.
+- Safe error responses.
+- Request size limits.
+- Basic rate limiting for write endpoints.
+- Protection against SQL injection.
+- Avoid exposing internal errors.
+
+Because this is a public demonstration application, implement a reasonable usage policy.
+
+Do not implement user authentication unless necessary for a specific security requirement.
+
+If the app is publicly writable, add basic rate limiting and restrict the amount and size of stored data.
+
+Document that the demo database is shared and that submitted data may be visible to other visitors.
+
+Never accept passwords, personal information, or confidential data.
+
+# 9. USER EXPERIENCE
+
+The application should feel responsive and polished.
+
+Implement:
+
+- Loading skeletons.
+- Toast notifications.
+- Form validation.
+- Confirmation dialogs.
+- Empty states.
+- Error states.
+- Responsive tables.
+- Mobile-friendly layouts.
+- Accessible form labels.
+- Keyboard navigation.
+- Consistent spacing.
+
+Add subtle animations where appropriate.
+
+Do not overcomplicate the interface.
+
+# 10. DOCUMENTATION
+
+Create the following project documentation.
+
+### README.md
+
+Include:
+
+- Project description.
+- Screenshots section.
+- Technology stack.
+- Architecture overview.
+- Features.
+- Local development instructions.
+- Database setup.
+- Environment variable setup.
+- Deployment instructions.
+- GitHub configuration.
+- License.
+
+### ARCHITECTURE.md
+
+Explain:
+
+- Frontend architecture.
+- Backend architecture.
+- API routes.
+- Database connection.
+- Data flow.
+- Deployment architecture.
+
+Include a simple Mermaid architecture diagram.
+
+### DATABASE.md
+
+Document:
+- PostgreSQL schema.
+- Database tables.
+- Migration commands.
+- Database initialization.
+- Query architecture.
+
+### DEPLOYMENT.md
+
+Explain how to deploy the application using GitHub, Neon, and Vercel.
+
+### SECURITY.md
+
+Explain:
+- Environment variables.
+- Public repository security.
+- Database credential handling.
+- Input validation.
+- Rate limiting.
+- Public demo data policy.
+
+# 11. DEPLOYMENT WORKFLOW
+
+The application must support the following workflow:
+
+1. Developer creates a public GitHub repository.
+2. Developer pushes the application source code.
+3. Developer creates a Neon PostgreSQL database.
+4. Developer copies the database connection string.
+5. Developer connects the GitHub repository to Vercel.
+6. Developer configures DATABASE_URL in Vercel environment variables.
+7. Developer deploys the application.
+8. Application connects to PostgreSQL.
+9. Visitors can create and retrieve records.
+
+The deployment must not require database credentials in GitHub.
+
+Include instructions for running database migrations during deployment.
+
+Prefer an explicit migration step rather than silently modifying production schemas at application startup.
+
+# 12. PROJECT DIRECTORY STRUCTURE
+
+Use a clean and maintainable structure similar to:
+
+src/
+  app/
+    page.tsx
+    layout.tsx
+    globals.css
+
+    dashboard/
+      page.tsx
+
+    records/
+      page.tsx
+      new/
+        page.tsx
+      [id]/
+        page.tsx
+
+    status/
+      page.tsx
+
+    api/
+      records/
+        route.ts
+        [id]/
+          route.ts
+      health/
+        route.ts
+
+  components/
+    layout/
+    dashboard/
+    records/
+    status/
+    ui/
+
+  db/
+    index.ts
+    schema.ts
+
+  lib/
+    validations.ts
+    utils.ts
+    constants.ts
+
+drizzle/
+  migrations/
+
+public/
+
+.env.example
+.gitignore
+drizzle.config.ts
+README.md
+ARCHITECTURE.md
+DATABASE.md
+DEPLOYMENT.md
+SECURITY.md
+
+Adapt this structure if the framework requires a better arrangement.
+
+# 13. TESTING
+
+Implement meaningful tests.
+
+At minimum:
+
+- Database connection test.
+- Create record test.
+- Retrieve records test.
+- Retrieve individual record test.
+- Update record test.
+- Delete record test.
+- Invalid input test.
+- Database unavailable test.
+
+Use an appropriate lightweight testing framework such as Vitest.
+
+Provide a manual deployment verification checklist.
+
+### Deployment acceptance test
+
+The application is not complete until the following works:
+
+1. Open the deployed website.
+2. Confirm the database status reports connected.
+3. Create a record named "Deployment Test".
+4. Confirm it appears in the Data Explorer.
+5. Open its detail page.
+6. Refresh the browser.
+7. Confirm the record still exists.
+8. Edit the record.
+9. Confirm the updated information persists.
+10. Delete the record.
+11. Confirm it disappears from the database-backed interface.
+
+This is the most important acceptance test.
+
+# 14. IMPLEMENTATION PHASES
+
+Work through the following phases.
+
+### Phase 1 — Foundation
+
+- Initialize Next.js.
+- Configure TypeScript.
+- Configure Tailwind.
+- Install shadcn/ui.
+- Establish the design system.
+- Build the application layout.
+
+### Phase 2 — Database
+
+- Configure Neon PostgreSQL.
+- Configure Drizzle.
+- Create database schema.
+- Create migrations.
+- Test database connectivity.
+
+### Phase 3 — Backend
+
+- Implement API routes.
+- Implement CRUD operations.
+- Add Zod validation.
+- Add error handling.
+- Add health endpoint.
+
+### Phase 4 — Frontend
+
+- Build dashboard.
+- Build Data Explorer.
+- Build Create Record form.
+- Build Record Details.
+- Build Edit and Delete functionality.
+- Build System Status.
+
+### Phase 5 — Testing
+
+- Test every CRUD operation.
+- Test database persistence.
+- Test validation.
+- Test errors.
+- Test mobile responsiveness.
+
+### Phase 6 — Deployment
+
+- Prepare public GitHub repository.
+- Create environment example.
+- Configure Vercel deployment.
+- Configure Neon database.
+- Configure production environment variables.
+- Run production migrations.
+- Deploy and verify.
+
+# 15. DEVELOPMENT RULES
+
+Follow these principles throughout implementation:
+
+1. Build the actual working application, not just a visual prototype.
+2. Never use hardcoded data as a substitute for database persistence.
+3. Never expose database credentials to client-side code.
+4. Keep database operations server-side.
+5. Use TypeScript consistently.
+6. Avoid unnecessary dependencies.
+7. Keep the application small and maintainable.
+8. Do not add unnecessary authentication or enterprise features.
+9. Make all important operations observable through the interface.
+10. Ensure the application works locally and after deployment.
+
+Before implementing, inspect the project directory and existing repository.
+
+If a project already exists, preserve useful existing work.
+
+Do not blindly overwrite existing files.
+
+# 16. FINAL DELIVERABLE
+
+Produce a complete, deployable application.
+
+The finished application should include:
+
+- Polished responsive website.
+- Working PostgreSQL connection.
+- Persistent CRUD functionality.
+- Database status testing.
+- API endpoints.
+- Database schema and migrations.
+- Public-repository-safe configuration.
+- Automated tests.
+- Complete README.
+- Deployment documentation.
+- Security documentation.
+
+At completion, provide:
+
+1. Summary of implemented features.
+2. Final project structure.
+3. Environment variables required.
+4. Local development instructions.
+5. Neon database setup instructions.
+6. GitHub publishing instructions.
+7. Vercel deployment instructions.
+8. Production verification results.
+9. Any remaining setup tasks requiring manual action.
+
+**DEFINITION OF DONE**
+
+A visitor can open the deployed public website, enter information, save it to PostgreSQL, retrieve it later, edit it, and delete it.
+
+The GitHub repository is public, the database credentials remain private, and the application can be independently cloned and deployed by another developer.
+
+Build this as a real, working proof of concept.
