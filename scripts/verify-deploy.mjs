@@ -15,6 +15,8 @@ if (!existsSync(entry)) fail(`fluid.json start_cmd entry ${entry} is not in the 
 if (!f.routes?.some((r) => r.pattern === '/' && r.target?.function === fn.name)) fail('fluid.json: no "/" route to the function');
 for (const p of ['deploy/.next/static', 'deploy/node_modules/next', 'deploy/node_modules/pg']) if (!existsSync(p)) fail(`${p} missing: run npm run ship and commit deploy/`);
 ok('fluid.json agrees with deploy/');
+// Mirror of the platform's output audit: only files and directories, no symlink at all.
+{ const { lstatSync, readdirSync } = await import('node:fs'); const bad = []; const w = (d) => { for (const n of readdirSync(d)) { const p = d + '/' + n; const s = lstatSync(p); if (s.isDirectory()) w(p); else if (!s.isFile()) bad.push(p); } }; w('deploy'); if (bad.length) fail('deploy/ has symlinks or special files the platform audit refuses: ' + bad.slice(0, 3).join(', ')); ok('deploy/ has only regular files and directories'); }
 
 const port = 4300 + Math.floor(Math.random() * 500);
 const child = spawn('node', [entry], { env: { ...process.env, PORT: String(port), HOSTNAME: '127.0.0.1', NODE_ENV: 'production' }, stdio: 'pipe' });
