@@ -12,7 +12,9 @@
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
-    "db:probe": "tsx scripts/db-probe.ts"
+    "db:probe": "tsx scripts/db-probe.ts",
+    "ship": "node scripts/ship.mjs",
+    "verify:deploy": "node scripts/verify-deploy.mjs"
   },
   "dependencies": {
     "drizzle-orm": "^0.44.0",

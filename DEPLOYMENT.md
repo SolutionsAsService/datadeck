@@ -10,6 +10,14 @@
 
 Migrations are an explicit step. They are not run by the build or at startup, so a deploy can never silently change production tables.
 
+## Shadw / DevHub (fluid.json)
+A `fluid.json` deployment ships the repository as-is and runs **no install or build**, so the server is committed ready to run in `deploy/`.
+1. After any code change: `npm run ship` (runs `next build` and writes `deploy/`: a standalone Node server, static assets, no secrets), then commit `deploy/`.
+2. `npm run verify:deploy` checks that `fluid.json` agrees with `deploy/`, boots `deploy/server.js` on `$PORT`, fetches a page and a static asset, and (with `DATABASE_URL` set) checks `/api/health`.
+3. `fluid.json` declares one Node function, `web`, started with `node deploy/server.js`, and one route `/` to it. The platform provides `$PORT`.
+4. Set `DATABASE_URL` in the project's environment on the platform (never in `fluid.json`). Run `npm run db:migrate` against that database first.
+Vercel ignores `fluid.json` and `deploy/` (see `.vercelignore`) and builds from source as in the section above.
+
 ## Other hosts
 Any host that runs Node 20+ and can set `DATABASE_URL` works (`npm run build`, `npm start`). For DevHub see DEVHUB.md.
 

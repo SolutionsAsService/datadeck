@@ -1,6 +1,6 @@
-node_modules/
-.next/
-out/
+/node_modules/
+/.next/
+/out/
 .env
 .env.*
 !.env.example
@@ -9,3 +9,5 @@ out/
 coverage/
 next-env.d.ts
 tsconfig.tsbuildinfo
+
+# deploy/ is the committed, self-contained server that fluid.json runs (npm run ship). Keep it, node_modules and .next included.

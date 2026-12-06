@@ -1,0 +1,3 @@
+module.exports=[46399,a=>{"use strict";var b=a.i(7997),c=a.i(95936);a.s(["default",0,function(){return(0,b.jsxs)("div",{className:"card p-8 text-center",children:[(0,b.jsx)("h1",{className:"text-2xl font-extrabold",children:"Record not found"}),(0,b.jsx)("p",{className:"text-muted mt-1",children:"It may have been deleted. This is a shared demo."}),(0,b.jsx)(c.default,{href:"/records",className:"btn mt-4",children:"Back to Data Explorer"})]})}])},36294,function(a){a.n(a.i(46399))}];
+
+//# sourceMappingURL=src_app_records_%5Bid%5D_not-found_tsx_0sbq5ietxt9mz._.js.map

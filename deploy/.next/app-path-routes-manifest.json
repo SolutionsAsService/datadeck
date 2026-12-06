@@ -1,0 +1,16 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/health/route": "/api/health",
+  "/api/records/[id]/route": "/api/records/[id]",
+  "/api/records/route": "/api/records",
+  "/api/status/ping/route": "/api/status/ping",
+  "/dashboard/page": "/dashboard",
+  "/docs/page": "/docs",
+  "/page": "/",
+  "/records/[id]/edit/page": "/records/[id]/edit",
+  "/records/[id]/page": "/records/[id]",
+  "/records/new/page": "/records/new",
+  "/records/page": "/records",
+  "/status/page": "/status"
+}
