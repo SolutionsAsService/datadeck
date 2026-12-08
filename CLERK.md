@@ -14,7 +14,7 @@ The creator is stored as `records.owner_id` (the Clerk user id, migration `0001_
 
 ## Turn it on
 1. In the Clerk dashboard create an application and copy the **publishable key** and **secret key**.
-2. In the DevHub project's environment settings set `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` (and `DATABASE_URL`). Keys are read when the server starts, not at build time, so the committed `deploy/` build works with any keys.
+2. In the DevHub project's environment settings set `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` (the shorter `CLERK_PUBLISH` and `CLERK_SECRET` also work) (and `DATABASE_URL`). Keys are read when the server starts, not at build time, so the committed `deploy/` build works with any keys.
 3. Run the migration against the database once: `DATABASE_URL=... npm run db:migrate`.
 4. In Clerk, add the project's address (`https://<project>.couchflare.app`, or your custom domain) to the application's allowed origins and redirect URLs. Redeploy.
 5. Check: `/api/health` says `"auth":"clerk"`; signed out, `POST /api/records` answers 401 `sign_in_required`; sign in, create a record, and it shows a "yours" badge in the Data Explorer. A second account sees it without Edit and Delete, and `PATCH`/`DELETE` answer 403 `not_owner`.

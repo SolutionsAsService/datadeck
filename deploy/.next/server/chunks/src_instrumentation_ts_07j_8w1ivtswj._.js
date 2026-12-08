@@ -1,0 +1,3 @@
+module.exports=[23322,a=>{"use strict";a.s(["register",0,function(){let a=process.env,b=(...b)=>b.map(b=>a[b]?.trim()).find(Boolean)||"",c=b("CLERK_SECRET_KEY","CLERK_SECRET"),d=b("CLERK_PUBLISHABLE_KEY","NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY","CLERK_PUBLISHABLE","CLERK_PUBLISH");c&&(a.CLERK_SECRET_KEY=c),d&&(a.CLERK_PUBLISHABLE_KEY=d,a.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=d)}])}];
+
+//# sourceMappingURL=src_instrumentation_ts_07j_8w1ivtswj._.js.map

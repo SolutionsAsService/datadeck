@@ -70,6 +70,15 @@ describe('with Clerk on', () => {
   });
 });
 
+describe('short env names', () => {
+  it('CLERK_SECRET and CLERK_PUBLISH turn Clerk on', async () => {
+    delete process.env.CLERK_SECRET_KEY; delete process.env.CLERK_PUBLISHABLE_KEY;
+    process.env.CLERK_SECRET = 'sk_test_x'; process.env.CLERK_PUBLISH = 'pk_test_x';
+    try { expect((await (await health()).json()).auth).toBe('clerk'); expect((await make(null, 'short')).status).toBe(401); }
+    finally { delete process.env.CLERK_SECRET; delete process.env.CLERK_PUBLISH; }
+  });
+});
+
 describe('with Clerk off', () => {
   it('works as the open demo: no sign-in, records have no owner', async () => {
     delete process.env.CLERK_SECRET_KEY; delete process.env.CLERK_PUBLISHABLE_KEY; delete process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
