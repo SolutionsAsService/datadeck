@@ -12,5 +12,7 @@
   "/records/[id]/page": "app/records/[id]/page.js",
   "/records/new/page": "app/records/new/page.js",
   "/records/page": "app/records/page.js",
+  "/sign-in/[[...sign-in]]/page": "app/sign-in/[[...sign-in]]/page.js",
+  "/sign-up/[[...sign-up]]/page": "app/sign-up/[[...sign-up]]/page.js",
   "/status/page": "app/status/page.js"
 }

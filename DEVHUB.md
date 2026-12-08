@@ -13,3 +13,6 @@ DataDeck talks to PostgreSQL through the standard `pg` driver and a plain connec
 5. Deploy the app with `DATABASE_URL` set in the project environment, then follow the checklist in DEPLOYMENT.md.
 
 What is verified in this repository: all of the above on a local PostgreSQL 16 (16 tests, the acceptance run in a browser, and the database-down state). It has **not** been run against a DevHub database from this build environment, because no DevHub database credentials were available. Run steps 2 to 4 against yours to confirm; step 2 alone proves connect, write, read and delete.
+
+## Adding sign-in
+Set `CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY` in the same project environment as `DATABASE_URL`, run `npm run db:migrate` (it adds `records.owner_id`), and redeploy. See CLERK.md for the rules and what has been verified.

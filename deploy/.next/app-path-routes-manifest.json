@@ -12,5 +12,7 @@
   "/records/[id]/page": "/records/[id]",
   "/records/new/page": "/records/new",
   "/records/page": "/records",
+  "/sign-in/[[...sign-in]]/page": "/sign-in/[[...sign-in]]",
+  "/sign-up/[[...sign-up]]/page": "/sign-up/[[...sign-up]]",
   "/status/page": "/status"
 }

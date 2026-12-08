@@ -24,6 +24,7 @@ export const listQuerySchema = z.object({
   pageSize: z.coerce.number().int().min(1).max(50).default(10),
   q: z.string().trim().max(100).optional().default(''),
   category: z.enum(CATEGORIES).optional().or(z.literal('').transform(() => undefined)),
+  mine: z.enum(['1', 'true']).optional().transform((v) => v !== undefined),
   sort: z.enum(['created_desc', 'created_asc', 'name_asc', 'name_desc']).default('created_desc'),
 });
 

@@ -1,5 +1,106 @@
 {
-  "node": {},
+  "node": {
+    "00732a0730ed963e44dc3606af794190854a874878": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": 78208,
+          "async": false
+        },
+        "app/dashboard/page": {
+          "moduleId": 97751,
+          "async": false
+        },
+        "app/docs/page": {
+          "moduleId": 6827,
+          "async": false
+        },
+        "app/page": {
+          "moduleId": 26897,
+          "async": false
+        },
+        "app/records/[id]/edit/page": {
+          "moduleId": 74886,
+          "async": false
+        },
+        "app/records/[id]/page": {
+          "moduleId": 41234,
+          "async": false
+        },
+        "app/records/new/page": {
+          "moduleId": 81001,
+          "async": false
+        },
+        "app/records/page": {
+          "moduleId": 85004,
+          "async": false
+        },
+        "app/sign-in/[[...sign-in]]/page": {
+          "moduleId": 5514,
+          "async": false
+        },
+        "app/sign-up/[[...sign-up]]/page": {
+          "moduleId": 56978,
+          "async": false
+        },
+        "app/status/page": {
+          "moduleId": 57705,
+          "async": false
+        }
+      },
+      "filename": "node_modules/@clerk/nextjs/dist/esm/app-router/server-actions.js",
+      "exportedName": "invalidateCacheAction"
+    },
+    "00d5cb9a2d1f8c8480a6cacce838bf48794aaf1546": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": 78208,
+          "async": false
+        },
+        "app/dashboard/page": {
+          "moduleId": 97751,
+          "async": false
+        },
+        "app/docs/page": {
+          "moduleId": 6827,
+          "async": false
+        },
+        "app/page": {
+          "moduleId": 26897,
+          "async": false
+        },
+        "app/records/[id]/edit/page": {
+          "moduleId": 74886,
+          "async": false
+        },
+        "app/records/[id]/page": {
+          "moduleId": 41234,
+          "async": false
+        },
+        "app/records/new/page": {
+          "moduleId": 81001,
+          "async": false
+        },
+        "app/records/page": {
+          "moduleId": 85004,
+          "async": false
+        },
+        "app/sign-in/[[...sign-in]]/page": {
+          "moduleId": 5514,
+          "async": false
+        },
+        "app/sign-up/[[...sign-up]]/page": {
+          "moduleId": 56978,
+          "async": false
+        },
+        "app/status/page": {
+          "moduleId": 57705,
+          "async": false
+        }
+      },
+      "filename": "node_modules/@clerk/nextjs/dist/esm/app-router/keyless-actions.js",
+      "exportedName": "deleteKeylessAction"
+    }
+  },
   "edge": {},
-  "encryptionKey": "SYUYPWt3B2D6JP0N5GPsDkNMCxhzD6+1+qlPl99whDQ="
+  "encryptionKey": "g6DujgOtV+Pv7gRU8/+FLWhTdk5KOhxAMjBNvEfSpfw="
 }

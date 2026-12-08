@@ -5,7 +5,7 @@ import type { CreateRecordInput } from '@/lib/validations';
 import { LIMITS } from '@/lib/constants';
 import { HttpError } from '@/lib/http';
 
-export type ListParams = { page: number; pageSize: number; q: string; category?: string; sort: 'created_desc' | 'created_asc' | 'name_asc' | 'name_desc' };
+export type ListParams = { page: number; pageSize: number; q: string; category?: string; ownerId?: string; sort: 'created_desc' | 'created_asc' | 'name_asc' | 'name_desc' };
 
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, (c) => '\\' + c);
 
@@ -13,6 +13,7 @@ export async function listRecords(p: ListParams) {
   const conds: SQL[] = [];
   if (p.q) conds.push(ilike(records.name, `%${escapeLike(p.q)}%`));
   if (p.category) conds.push(eq(records.category, p.category));
+  if (p.ownerId) conds.push(eq(records.ownerId, p.ownerId));
   const where = conds.length ? and(...conds) : undefined;
   const order = { created_desc: desc(records.createdAt), created_asc: asc(records.createdAt), name_asc: asc(records.name), name_desc: desc(records.name) }[p.sort];
   const d = db();
@@ -28,11 +29,11 @@ export async function getRecord(id: string): Promise<RecordRow | undefined> {
   return row;
 }
 
-export async function createRecord(input: CreateRecordInput): Promise<RecordRow> {
+export async function createRecord(input: CreateRecordInput, ownerId: string | null = null): Promise<RecordRow> {
   const [{ total }] = await db().select({ total: count() }).from(records);
   if (total >= LIMITS.maxRecords) throw new HttpError(409, 'demo_full', `This shared demo holds at most ${LIMITS.maxRecords} records. Delete some first.`);
   const [row] = await db().insert(records).values({
-    name: input.name, category: input.category, description: input.description ?? null, metadata: input.metadata ?? null,
+    name: input.name, category: input.category, description: input.description ?? null, metadata: input.metadata ?? null, ownerId,
   }).returning();
   return row;
 }

@@ -11,7 +11,7 @@ export function getPool(): Pool {
   if (!g.__pool) {
     g.__pool = new Pool({
       connectionString: url,
-      max: 5,
+      max: Number(process.env.DATABASE_POOL_MAX) || 5,
       connectionTimeoutMillis: 4000,
       idleTimeoutMillis: 10000,
       statement_timeout: 8000,

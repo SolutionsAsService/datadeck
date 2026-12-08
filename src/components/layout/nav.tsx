@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BookOpen, Database, LayoutDashboard, PlusCircle, Activity } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { AuthBox } from './auth-box';
 
 const ITEMS = [
   { href: '/', label: 'Overview', short: 'Overview', icon: LayoutDashboard },
@@ -13,7 +14,7 @@ const ITEMS = [
 ];
 const active = (path: string, href: string) => href === '/' ? path === '/' : href === '/records' ? path === '/records' || (path.startsWith('/records/') && path !== '/records/new') : path === href || path.startsWith(href + '/');
 
-export function Sidebar() {
+export function Sidebar({ authOn = false }: { authOn?: boolean }) {
   const path = usePathname();
   return (
     <aside className="hidden lg:flex flex-col gap-6 sticky top-0 h-dvh bg-bg2 border-r border-line p-5">
@@ -29,7 +30,8 @@ export function Sidebar() {
           </Link>
         ))}
       </nav>
-      <p className="mt-auto text-[13px] text-muted leading-snug">Shared demo database. Do not enter passwords or personal data.</p>
+      {authOn && <div className="mt-auto"><AuthBox /></div>}
+      <p className={authOn ? 'text-[13px] text-muted leading-snug' : 'mt-auto text-[13px] text-muted leading-snug'}>Shared demo database. Do not enter passwords or personal data.</p>
     </aside>
   );
 }

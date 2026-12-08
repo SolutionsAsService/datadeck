@@ -1,4 +1,25 @@
 {
-  "node": {},
+  "node": {
+    "00732a0730ed963e44dc3606af794190854a874878": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": 78208,
+          "async": false
+        }
+      },
+      "exportedName": "invalidateCacheAction",
+      "filename": "node_modules/@clerk/nextjs/dist/esm/app-router/server-actions.js"
+    },
+    "00d5cb9a2d1f8c8480a6cacce838bf48794aaf1546": {
+      "workers": {
+        "app/_not-found/page": {
+          "moduleId": 78208,
+          "async": false
+        }
+      },
+      "exportedName": "deleteKeylessAction",
+      "filename": "node_modules/@clerk/nextjs/dist/esm/app-router/keyless-actions.js"
+    }
+  },
   "edge": {}
 }

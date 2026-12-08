@@ -7,11 +7,11 @@ import { CATEGORIES } from '@/lib/constants';
 import { fmtDate, shortId } from '@/lib/utils';
 import { ConfirmDialog } from '@/components/ui/confirm';
 
-type Row = { id: string; name: string; category: string; description: string | null; createdAt: string; updatedAt: string };
-type Page = { rows: Row[]; total: number; page: number; pages: number };
+type Row = { id: string; name: string; category: string; description: string | null; createdAt: string; updatedAt: string; mine: boolean; owned: boolean };
+type Page = { rows: Row[]; total: number; page: number; pages: number; auth: boolean; signedIn: boolean };
 
 export function Explorer() {
-  const [q, setQ] = useState(''); const [category, setCategory] = useState(''); const [sort, setSort] = useState('created_desc'); const [page, setPage] = useState(1);
+  const [q, setQ] = useState(''); const [category, setCategory] = useState(''); const [sort, setSort] = useState('created_desc'); const [page, setPage] = useState(1); const [mine, setMine] = useState(false);
   const [data, setData] = useState<Page | null>(null); const [loading, setLoading] = useState(true); const [error, setError] = useState('');
   const [del, setDel] = useState<Row | null>(null); const [busy, setBusy] = useState(false);
   const seq = useRef(0);
@@ -19,7 +19,7 @@ export function Explorer() {
   const load = useCallback(async () => {
     const my = ++seq.current; setLoading(true); setError('');
     try {
-      const sp = new URLSearchParams({ page: String(page), pageSize: '10', sort }); if (q) sp.set('q', q); if (category) sp.set('category', category);
+      const sp = new URLSearchParams({ page: String(page), pageSize: '10', sort }); if (q) sp.set('q', q); if (category) sp.set('category', category); if (mine) sp.set('mine', '1');
       const r = await fetch(`/api/records?${sp}`, { cache: 'no-store' });
       const j = await r.json();
       if (my !== seq.current) return;
@@ -27,7 +27,7 @@ export function Explorer() {
       setData(j);
     } catch (e) { if (my === seq.current) setError(e instanceof Error ? e.message : 'Could not load records'); }
     finally { if (my === seq.current) setLoading(false); }
-  }, [page, q, category, sort]);
+  }, [page, q, category, sort, mine]);
 
   useEffect(() => { const t = setTimeout(load, q ? 250 : 0); return () => clearTimeout(t); }, [load, q]);
 
@@ -45,7 +45,7 @@ export function Explorer() {
 
   return (
     <div className="grid gap-4">
-      <div className="card p-3 grid gap-3 sm:grid-cols-[1fr_180px_190px_auto]">
+      <div className="card p-3 grid gap-3 sm:grid-cols-[1fr_180px_190px_auto_auto]">
         <div className="relative">
           <label htmlFor="q" className="sr-only">Search by name</label>
           <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
@@ -60,6 +60,7 @@ export function Explorer() {
             <option value="created_desc">Newest first</option><option value="created_asc">Oldest first</option>
             <option value="name_asc">Name A to Z</option><option value="name_desc">Name Z to A</option>
           </select></div>
+        {data?.auth && data.signedIn && <button className="btn" aria-pressed={mine} onClick={() => reset(setMine)(!mine)}>{mine ? 'Showing mine' : 'My records'}</button>}
         <button className="btn" onClick={load} aria-label="Refresh data"><RefreshCw size={16} className={loading ? 'animate-spin' : ''} aria-hidden /> Refresh</button>
       </div>
 
@@ -92,15 +93,15 @@ export function Explorer() {
                     {data.rows.map((r) => (
                       <tr key={r.id} className="border-t border-line hover:bg-elev/40 transition-colors">
                         <td className="px-4 py-3 mono text-muted">{shortId(r.id)}</td>
-                        <td className="px-4 py-3 font-semibold max-w-[200px] truncate"><Link href={`/records/${r.id}`}>{r.name}</Link></td>
+                        <td className="px-4 py-3 font-semibold max-w-[200px] truncate"><Link href={`/records/${r.id}`}>{r.name}</Link>{r.owned && <span className="ml-2 text-[11px] px-1.5 py-0.5 rounded-full border border-accent text-accent">yours</span>}</td>
                         <td className="px-4 py-3"><span className="text-[13px] px-2 py-0.5 rounded-full bg-elev border border-line text-accent2">{r.category}</span></td>
                         <td className="px-4 py-3 text-muted max-w-[220px] truncate">{r.description || '—'}</td>
                         <td className="px-4 py-3 mono text-muted whitespace-nowrap">{fmtDate(r.createdAt)}</td>
                         <td className="px-4 py-3 mono text-muted whitespace-nowrap">{fmtDate(r.updatedAt)}</td>
                         <td className="px-4 py-2"><div className="flex gap-1">
                           <Link className="btn !min-h-11 !px-3" href={`/records/${r.id}`} title="View" aria-label={`View ${r.name}`}><Eye size={16} aria-hidden /><span className="sr-only">View</span></Link>
-                          <Link className="btn !min-h-11 !px-3" href={`/records/${r.id}/edit`} title="Edit" aria-label={`Edit ${r.name}`}><Pencil size={16} aria-hidden /></Link>
-                          <button className="btn btn-danger !min-h-11 !px-3" onClick={() => setDel(r)} title="Delete" aria-label={`Delete ${r.name}`}><Trash2 size={16} aria-hidden /></button>
+                          {r.mine && <Link className="btn !min-h-11 !px-3" href={`/records/${r.id}/edit`} title="Edit" aria-label={`Edit ${r.name}`}><Pencil size={16} aria-hidden /></Link>}
+                          {r.mine && <button className="btn btn-danger !min-h-11 !px-3" onClick={() => setDel(r)} title="Delete" aria-label={`Delete ${r.name}`}><Trash2 size={16} aria-hidden /></button>}
                         </div></td>
                       </tr>))}
                   </tbody>
@@ -115,8 +116,8 @@ export function Explorer() {
                     <p className="mono text-muted">{shortId(r.id)} · {fmtDate(r.createdAt)}</p>
                     <div className="flex gap-2">
                       <Link className="btn flex-1" href={`/records/${r.id}`}><Eye size={16} aria-hidden /> View</Link>
-                      <Link className="btn flex-1" href={`/records/${r.id}/edit`}><Pencil size={16} aria-hidden /> Edit</Link>
-                      <button className="btn btn-danger" onClick={() => setDel(r)} aria-label={`Delete ${r.name}`}><Trash2 size={16} aria-hidden /></button>
+                      {r.mine && <Link className="btn flex-1" href={`/records/${r.id}/edit`}><Pencil size={16} aria-hidden /> Edit</Link>}
+                      {r.mine && <button className="btn btn-danger" onClick={() => setDel(r)} aria-label={`Delete ${r.name}`}><Trash2 size={16} aria-hidden /></button>}
                     </div>
                   </li>))}
               </ul>

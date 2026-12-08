@@ -14,10 +14,11 @@ DataDeck is a small full-stack web app that proves one chain end to end: a publi
 When the database is unreachable: [overview](docs/screenshots/db-down-overview.png), [explorer](docs/screenshots/db-down-explorer.png).
 
 ## Stack
-Next.js 16 (App Router, Route Handlers) · React 19 · TypeScript · Tailwind CSS 4 · Lucide icons · Zod · PostgreSQL via `pg` · Drizzle ORM and Drizzle Kit · Vitest.
+Next.js 16 (App Router, Route Handlers) · React 19 · TypeScript · Tailwind CSS 4 · Lucide icons · Zod · PostgreSQL via `pg` · Drizzle ORM and Drizzle Kit · Clerk (optional sign-in, see [CLERK.md](CLERK.md)) · Vitest.
 Tested on a local PostgreSQL 16. It uses a plain connection string, so Neon or a DevHub managed PostgreSQL should work, but neither has been tested yet (see DEVHUB.md). See [DEPLOYMENT.md](DEPLOYMENT.md) and [DEVHUB.md](DEVHUB.md).
 
 ## Features
+- Optional sign-in with Clerk: reads stay public, writes need an account, and each record can only be changed by its creator. Off until the Clerk keys are set. See [CLERK.md](CLERK.md).
 - Overview with live metrics and a data-path figure; the connection state comes from a real query.
 - Data Explorer: search by name, filter by category, sort, pagination, loading / empty / error states, refresh.
 - Create, view, edit and delete records, with confirmation dialog and toasts. Validation runs in the browser and again on the server.
