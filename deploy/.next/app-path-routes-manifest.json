@@ -1,6 +1,7 @@
 {
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",
+  "/api/diag-env/route": "/api/diag-env",
   "/api/health/route": "/api/health",
   "/api/records/[id]/route": "/api/records/[id]",
   "/api/records/route": "/api/records",

@@ -102,6 +102,12 @@
       "namedRegex": "^/_not\\-found(?:/)?$"
     },
     {
+      "page": "/api/diag-env",
+      "regex": "^/api/diag\\-env(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/diag\\-env(?:/)?$"
+    },
+    {
       "page": "/api/health",
       "regex": "^/api/health(?:/)?$",
       "routeKeys": {},
