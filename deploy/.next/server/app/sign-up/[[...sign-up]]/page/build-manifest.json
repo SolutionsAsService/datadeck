@@ -8,7 +8,7 @@
   "rootMainFiles": [
     "static/chunks/1xucwbih0mtfa.js",
     "static/chunks/3iysa6dibgz7q.js",
-    "static/chunks/0mjjzmzgzgn5f.js",
+    "static/chunks/1ddjkhfh2uvi-.js",
     "static/chunks/3jagh9gy9pg57.js",
     "static/chunks/turbopack-27u243h3tbor7.js"
   ],
@@ -16,7 +16,7 @@
   "ampFirstPages": [],
   "rootMainFilesTree": {},
   "pagesChunkGroupBootstrapParams": {
-    "/sign-up/[[...sign-up]]/page": {"otherChunks":["static/chunks/1xucwbih0mtfa.js","static/chunks/3iysa6dibgz7q.js","static/chunks/0mjjzmzgzgn5f.js","static/chunks/3jagh9gy9pg57.js"],"runtimeModuleIds":[94553]}
+    "/sign-up/[[...sign-up]]/page": {"otherChunks":["static/chunks/1xucwbih0mtfa.js","static/chunks/3iysa6dibgz7q.js","static/chunks/1ddjkhfh2uvi-.js","static/chunks/3jagh9gy9pg57.js"],"runtimeModuleIds":[94553]}
   },
   "chunkLoadingGlobal": "TURBOPACK"
 }
